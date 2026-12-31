@@ -15,17 +15,17 @@ A 3D model of your home in the browser: trace a floor plan, place furniture and 
 - View-only modes for a TV (`?tv=1`) and as a light switch (`?control=1`).
 
 ## Install
-You need Linux, [Node.js](https://nodejs.org/) 22 or newer and [Rust](https://rustup.rs/) 1.97 or newer.
+You need Linux, [Node.js](https://nodejs.org/) 22 or newer with npm, [Rust](https://rustup.rs/) 1.97 or newer and a C compiler (Rust links with it). On Debian or Ubuntu: `sudo apt install build-essential git curl`. The `nodejs` package of Debian 13 is version 20, so take Node.js from nodejs.org.
 
 ```sh
 git clone https://github.com/n-stampfli/home-3d
 cd home-3d
-npm install
+npm ci
 npm run build                                        # writes the page to dist/
 cargo build --release --manifest-path server/Cargo.toml
 server/target/release/home3d-server                  # run from this folder
 ```
-Open http://127.0.0.1:8780. It starts with an invented sample flat.
+Open http://127.0.0.1:8780. It starts with an invented sample flat. The server runs in the foreground; stop it with Ctrl+C.
 
 For work on the page: start the server, then `npm run dev` and open http://localhost:8761.
 
@@ -59,7 +59,6 @@ Node tests of the page's logic (rooms, sun, fit, merge, model finishes), then `c
 
 ## Limits
 - The window blinds (the app calls them "Storen") only move in the 3D view; there is no hardware connection.
-- `npm install` and `npm run build` were not run while preparing this public version.
 - Linux only for the server.
 - The server was rewritten in Rust from a Python program; comments that mention Python describe behaviour it keeps.
 
