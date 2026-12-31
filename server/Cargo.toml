@@ -1,0 +1,17 @@
+[package]
+name = "home3d-server"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[dependencies]
+# Only to set the socket buffers (memory for slow readers); the standard library cannot.
+socket2 = "=0.6.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+strip = true

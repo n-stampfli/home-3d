@@ -1,0 +1,81 @@
+/* Home 3D components on the design tokens (design/tokens.css). Context: tools (cool ramp, dark only).
+   Rules used here:
+   - one loud colour (ultramarine, set on :root below): the primary button and the selection in the 3D view;
+   - cream = on / selected (active tool, active view, switches, lights on), with cream-ink on it;
+   - capsules only for the floating tool bar, the floor/sun capsules over the view, tags and switches;
+     buttons and inputs are 10 px controls; panels and dialogs are solid surfaces with 1 px hairlines;
+   - one glass element: the floating tool bar. */
+:root {
+  /* One loud colour: ultramarine. Ice and cream disappear on the beige plan ground, ultramarine stays clear. */
+  --loud: #2f45ff; --loud-ink: #ffffff;
+  --loud-hex: #2f45ff; /* read by the 3D scene (room tint, label ring) */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* Panel heading (Sora 600) */
+.panel-title { margin: 0; font: 600 var(--t-head)/var(--lh-head) var(--font-display); letter-spacing: var(--track-title); text-wrap: balance; }
+
+/* Buttons: 10 px controls, Noto Sans 700 */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 36px; padding: 6px 14px; border: 0; border-radius: var(--r-control);
+  background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-soft);
+  font: 700 var(--t-small)/18px var(--font-text); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--d-ui) var(--ease), transform var(--d-press) var(--ease);
+}
+.btn:hover { background: var(--surface-3); }
+.btn:active { transform: scale(.97); }
+.btn:disabled, .btn[disabled] { opacity: .4; cursor: default; transform: none; background: var(--surface-2); }
+.btn--primary { background: var(--loud); color: var(--loud-ink); box-shadow: none; }
+.btn--primary:hover { background: var(--loud); box-shadow: inset 0 0 0 100px rgba(255, 255, 255, .08); }
+.btn--ghost { background: transparent; box-shadow: none; }
+.btn--ghost:hover { background: var(--surface-2); }
+.btn--icon { width: 36px; padding: 0; }
+.btn--sm { min-height: 32px; padding: 4px 12px; }
+.btn[aria-pressed="true"] { background: var(--cream); color: var(--cream-ink); box-shadow: none; }
+.btn.danger { color: var(--danger); }
+
+/* Segmented control (view switch): hairline frame, cream for the selected view */
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--r-control); box-shadow: inset 0 0 0 1px var(--line); }
+.seg button {
+  border: 0; border-radius: 8px; background: transparent; color: var(--text-2); cursor: pointer;
+  padding: 6px 14px; font: 700 var(--t-small)/18px var(--font-text);
+  transition: background-color var(--d-ui) var(--ease), color var(--d-ui) var(--ease);
+}
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--cream); color: var(--cream-ink); }
+
+/* Tags: small capsules with a dot and a word (state is text + dot, never a fill) */
+.tag {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap;
+  padding: 3px 9px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line);
+  font: 400 var(--t-micro)/16px var(--font-mono); letter-spacing: var(--track-micro); color: var(--text-2);
+}
+.tag i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.tag--warn { color: var(--warn); }
+.tag--current { color: var(--text); }
+.tag--current i { background: var(--cream); }
+
+/* Inputs */
+.input {
+  background: var(--surface-2); color: var(--text); border: 0; border-radius: var(--r-control);
+  box-shadow: inset 0 0 0 1px var(--line); padding: 10px 12px; font: 400 var(--t-body)/22px var(--font-text);
+}
+.input:focus { outline: 2px solid var(--focus); outline-offset: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font: 400 var(--t-small)/18px var(--font-text); color: var(--text-2); }
+
+/* Dialogs: scrim + solid surface */
+.scrim { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s-4); background: var(--scrim); }
+.dialog {
+  width: min(440px, 100%); display: flex; flex-direction: column; gap: var(--s-4);
+  padding: var(--s-6); border-radius: var(--r-tile); background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 24px 64px rgba(0, 0, 0, .5);
+  animation: dlg-in var(--d-move) var(--ease) both;
+}
+.dialog h3 { margin: 0; font: 800 28px/var(--lh-head) var(--font-display); letter-spacing: var(--track-title); }
+.dialog__row { display: flex; justify-content: flex-end; gap: var(--s-2); }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(8px); } }

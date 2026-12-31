@@ -1,0 +1,210 @@
+/* Home 3D layout (tokens: design/tokens.css, components: kit.css). Context: tools.
+   The 3D view is the content, edge to edge. The top bar is a solid strip with a hairline; the floating
+   tool bar is the one glass element; panels, capsules and labels over the view are solid. */
+html, body { margin: 0; height: 100%; }
+/* iPhone notch / Dynamic Island / home indicator: viewport-fit=cover lets the page run under them (home-screen
+   app, landscape). Controls keep out of these edges; the 3D view still fills the screen. 0 everywhere else. */
+:root { --sa-t: env(safe-area-inset-top, 0px); --sa-r: env(safe-area-inset-right, 0px); --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px); }
+body {
+  height: 100vh; height: 100dvh; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr;
+  background: var(--bg); color: var(--text);
+}
+.ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.small { margin: 0; font: 400 var(--t-small)/18px var(--font-text); color: var(--text-2); max-width: 60ch; }
+.danger { color: var(--danger); }
+
+/* Top bar: solid, one hairline below, the name in Sora with "3D" in the loud colour */
+.bar {
+  position: relative; z-index: 5; display: flex; align-items: center; gap: var(--s-3);
+  padding: calc(8px + var(--sa-t)) calc(var(--s-4) + var(--sa-r)) 8px calc(var(--s-4) + var(--sa-l)); background: var(--bg); box-shadow: inset 0 -1px 0 var(--line);
+}
+.bar-title { margin: 0 var(--s-2) 0 0; white-space: nowrap; font: 800 20px/24px var(--font-display); letter-spacing: var(--track-title); }
+.bar-title .tone2 { color: var(--loud); }
+.bar-actions { display: flex; gap: var(--s-1); margin-left: auto; }
+.bar-actions .btn { min-height: 40px; padding: 6px 12px; color: var(--text-2); font-weight: 400; }
+.bar-actions .btn:hover { color: var(--text); }
+.bar-actions .btn[aria-pressed="true"] { background: transparent; color: var(--cream); } /* Night on: lit icon, no fill */
+@media (max-width: 640px) {
+  .bar { padding: calc(8px + var(--sa-t)) calc(var(--s-3) + var(--sa-r)) 8px calc(var(--s-3) + var(--sa-l)); gap: var(--s-2); }
+  .bar-title { font-size: 18px; }
+  .bar .lbl { display: none; }
+  .bar-actions { gap: 0; }
+  .bar-actions .btn { width: 40px; padding: 0; }
+  .seg button { padding: 6px 12px; }
+}
+
+/* Canvas */
+main { position: relative; overflow: hidden; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+/* Hint: a small solid note over the view */
+#hint {
+  position: absolute; left: calc(var(--s-4) + var(--sa-l)); top: var(--s-4); max-width: min(460px, calc(100% - 32px - var(--sa-l) - var(--sa-r)));
+  padding: 8px 12px; border-radius: var(--r-control);
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .3);
+  font: 400 var(--t-small)/18px var(--font-text); pointer-events: none;
+}
+#hint:empty { display: none; }
+
+/* Tool bar: the one glass element, a floating bar at the bottom; the active tool is cream */
+#tools {
+  position: absolute; left: 50%; bottom: calc(var(--s-4) + var(--sa-b)); transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 5px; max-width: calc(100% - 16px - var(--sa-l) - var(--sa-r)); overflow-x: auto;
+  border-radius: var(--r-pill);
+  /* the tokens' glass recipe, with a darker tint: the plan ground under it is bright beige */
+  background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.05) 55%, rgba(255,255,255,.03)), rgba(14,18,26,.7);
+}
+.tool {
+  flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 72px; min-height: 52px; padding: 4px 10px; border: 0; border-radius: var(--r-pill);
+  background: transparent; color: var(--text); cursor: pointer;
+  font: 400 12px/14px var(--font-text);
+  transition: background-color var(--d-ui) var(--ease), color var(--d-ui) var(--ease), transform var(--d-press) var(--ease);
+}
+.tool:hover { background: rgba(255, 255, 255, .08); }
+.tool:active { transform: scale(.97); }
+.tool[aria-pressed="true"] { background: var(--cream); color: var(--cream-ink); font-weight: 700; }
+@media (max-width: 480px) { .tool { min-width: 56px; padding: 4px 6px; } #tools { bottom: calc(8px + var(--sa-b)); } }
+
+/* Solid sheets over the view: properties and furniture */
+.sheet {
+  position: absolute; z-index: 2; padding: var(--s-4); overflow: auto;
+  background: var(--surface); border-radius: var(--r-inner);
+  box-shadow: inset 0 0 0 1px var(--line), 0 16px 48px rgba(0, 0, 0, .45);
+}
+#props { right: calc(var(--s-4) + var(--sa-r)); top: var(--s-4); width: 300px; max-height: calc(100% - 112px - var(--sa-b)); }
+#props .x { float: right; margin: -6px -6px 0 8px; }
+#props .panel-title { margin-bottom: var(--s-2); }
+#pal { left: calc(var(--s-4) + var(--sa-l)); right: calc(var(--s-4) + var(--sa-r)); bottom: calc(88px + var(--sa-b)); max-height: 50%; }
+.pal-head { display: flex; align-items: center; justify-content: space-between; margin: -6px -6px var(--s-2) 0; }
+/* Furniture kinds as a plain list in columns with hairlines, not a grid of boxes */
+.pal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: var(--s-4); }
+.pal-grid .btn {
+  justify-content: flex-start; min-height: 44px; padding: 0 var(--s-2); border-radius: 0;
+  background: transparent; box-shadow: inset 0 -1px 0 var(--line-soft); font-weight: 400; font-size: 14px;
+}
+.pal-grid .btn:hover { background: var(--surface-2); }
+@media (max-width: 640px) {
+  #props { left: calc(8px + var(--sa-l)); right: calc(8px + var(--sa-r)); top: auto; bottom: calc(80px + var(--sa-b)); width: auto; max-height: 50%; }
+  #pal { left: calc(8px + var(--sa-l)); right: calc(8px + var(--sa-r)); bottom: calc(80px + var(--sa-b)); }
+}
+
+/* Form rows: label, control, value */
+.f-row { display: grid; grid-template-columns: 96px 1fr 64px; align-items: center; gap: var(--s-2); min-height: 36px; font: 400 var(--t-small)/18px var(--font-text); color: var(--text-2); }
+.f-row input[type=range] { width: 100%; accent-color: var(--ice); }
+.f-row output { text-align: right; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.f-row input[type=color] { grid-column: 2 / 4; width: 100%; height: 36px; padding: 2px; border: 0; border-radius: var(--r-control); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.f-row input[type=text] { grid-column: 2 / 4; width: 100%; padding: 8px 10px; font-size: var(--t-body); }
+.op { display: flex; justify-content: space-between; align-items: center; margin-top: var(--s-3); padding-top: var(--s-2); border-top: 1px solid var(--line); font-weight: 700; font-size: var(--t-small); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
+
+/* Dialogs */
+.dlg { position: fixed; z-index: 9; padding: calc(var(--s-4) + var(--sa-t)) calc(var(--s-4) + var(--sa-r)) calc(var(--s-4) + var(--sa-b)) calc(var(--s-4) + var(--sa-l)); }
+.dlg .dialog { width: min(520px, 100%); max-height: calc(100dvh - 32px - var(--sa-t) - var(--sa-b)); overflow: auto; }
+.dsec { display: flex; flex-direction: column; gap: var(--s-2); }
+.dsec + .dsec { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.dsec .panel-title { font-size: 17px; line-height: 22px; }
+.dlg textarea { width: 100%; height: 120px; resize: vertical; font: 400 12px/16px var(--font-mono); }
+.dlg input[type=number] { font-size: 18px; }
+label.btn { cursor: pointer; }
+label.btn:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* 3D model row in the item panel (src/feature/models.js) */
+.m-row .m-name { grid-column: 2 / 4; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-acts { margin-top: var(--s-1); }
+/* Layout presets dialog (src/ui/layouts.js) */
+.lay-list { display: flex; flex-direction: column; }
+.lay-row { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.lay-row + .lay-row { border-top: 1px solid var(--line); }
+.lay-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.lay-row .input, .lay-save .input { flex: 1; min-width: 0; padding: 8px 10px; font-size: var(--t-body); }
+.lay-row .btn--icon { width: 36px; }
+.lay-save { display: flex; gap: var(--s-2); align-items: center; }
+.lay-save .btn--sm { min-height: 40px; }
+/* Walk view (src/scene/walk.js): no editing, so the tool bar and panels hide; a solid joystick on touch */
+main.walking #tools, main.walking #props, main.walking #pal { display: none; }
+#walkPad {
+  position: absolute; left: calc(24px + var(--sa-l)); bottom: calc(24px + var(--sa-b)); z-index: 1;
+  width: 120px; height: 120px; border-radius: 50%; touch-action: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .3);
+}
+#walkPad[hidden] { display: none; }
+#walkPad span {
+  width: 48px; height: 48px; border-radius: 50%; background: var(--surface-3);
+  box-shadow: inset 0 0 0 1px var(--line); pointer-events: none;
+  transition: transform var(--d-ui) var(--ease);
+}
+#walkPad.on span { background: var(--cream); transition: none; }
+/* Phones: the "Offline" tag becomes just its dot, so the top bar never gets wider than the screen
+   (the File dialog and the hint say the words) */
+@media (max-width: 640px) {
+  #sync { font-size: 0; gap: 0; padding: 7px; }
+  #sync i { width: 8px; height: 8px; }
+}
+/* Three view segments (Plan, 3D, Walk) need the room on phones: the title hides, segments get narrower */
+@media (max-width: 440px) {
+  .bar-title { display: none; }
+  .seg button { padding: 6px 10px; }
+}
+.f-row .room-area { grid-column: 2 / 4; text-align: left; font: 600 28px/32px var(--font-display); letter-spacing: var(--track-title); color: var(--text); }
+/* Measuring tool: labels on the dimension lines (positioned from the 3D scene every frame), mono figures */
+.mlabels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mlabel {
+  position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap;
+  padding: 2px 7px; border-radius: var(--r-small);
+  background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line), 0 4px 12px rgba(0, 0, 0, .3);
+  font: 400 12px/16px var(--font-mono); font-variant-numeric: tabular-nums;
+  user-select: none; -webkit-user-select: none; touch-action: none;
+}
+.mlabel .u, .m-len .u { margin-left: 3px; color: var(--text-2); }
+.mlabel.on { box-shadow: 0 0 0 2px var(--loud), 0 4px 12px rgba(0, 0, 0, .3); }
+.mlabel[data-mid]::after { content: ''; position: absolute; inset: -10px -4px; }
+.m-len { margin: 0; font: 600 44px/48px var(--font-display); letter-spacing: var(--track-title); font-variant-numeric: tabular-nums; }
+.m-len .u { font: 400 var(--t-body)/1 var(--font-text); letter-spacing: 0; }
+@media (max-width: 480px) { #tools .tool { min-width: 46px; padding: 4px 3px; font-size: 10px; } }
+/* Multi-select: quiet "Select more" button next to the close button */
+#props .more { float: right; gap: 6px; margin: -4px 0 0 4px; padding: 4px 10px; color: var(--text-2); font-weight: 400; }
+#props .more .ic { width: 16px; height: 16px; }
+#props .more[aria-pressed="true"] { background: var(--cream); color: var(--cream-ink); }
+
+/* Redo button in the hint after an undo (ui/redo.js) */
+#hint .hint-act {
+  position: relative; pointer-events: auto; margin-left: 6px; padding: 2px 10px; border: 0;
+  border-radius: var(--r-small); background: var(--surface-3); color: var(--text);
+  font: 700 var(--t-small)/18px var(--font-text); cursor: pointer;
+  transition: background-color var(--d-ui) var(--ease), transform var(--d-press) var(--ease);
+}
+#hint .hint-act::before { content: ''; position: absolute; inset: -12px -6px; } /* 44 px touch target */
+#hint .hint-act:active { transform: scale(.97); }
+/* "Does it fit?" trial pieces (src/feature/fit.js): entry in the Furniture sheet, form, labels, panel */
+.fit-row { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3); padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+.fit-row .btn { flex: none; min-height: 40px; }
+.fit-row .ic { width: 18px; height: 18px; }
+.fit-dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+#dFit .input { width: 100%; min-width: 0; font-size: var(--t-body); }
+#dFit select.input { appearance: auto; }
+#fitMsg:empty { display: none; }
+.fitlabels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+main.walking .fitlabels { display: none; }
+.fitlabel {
+  position: absolute; left: 0; top: 0; display: flex; align-items: baseline; gap: 6px; white-space: nowrap;
+  max-width: calc(100vw - 32px); padding: 2px 8px; border-radius: var(--r-small);
+  background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--line), 0 4px 12px rgba(0, 0, 0, .3);
+  font: 400 12px/18px var(--font-text); user-select: none; -webkit-user-select: none;
+}
+.fitlabel .n { font-weight: 700; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fitlabel .s { color: var(--text-2); flex: none; font-family: var(--font-mono); font-size: 11px; }
+.fitlabel .v { font-weight: 700; flex: none; }
+.fitlabel .ok, .fit-main.ok { color: var(--ok); }
+.fitlabel .bad, .fit-main.bad { color: var(--danger); }
+.fitlabel:has(.bad) { box-shadow: inset 0 0 0 1px var(--danger), 0 4px 12px rgba(0, 0, 0, .3); }
+.fitlabel.on { box-shadow: 0 0 0 2px var(--loud), 0 4px 12px rgba(0, 0, 0, .3); }
+.fitlabel.on:has(.bad) { box-shadow: 0 0 0 2px var(--danger), 0 4px 12px rgba(0, 0, 0, .3); }
+.fit-v { margin-bottom: var(--s-2); }
+.fit-v .small { margin-top: 2px; }
+.fit-main { margin: 0; font: 700 15px/20px var(--font-text); text-wrap: pretty; }
+.f-row input[type=number] { width: 100%; padding: 8px 10px; font-size: var(--t-body); }
+.f-row input[type=number] + output { color: var(--text-2); }
+.fit-tip { margin-top: var(--s-2); }

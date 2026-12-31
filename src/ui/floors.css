@@ -1,0 +1,45 @@
+/* Floor switcher: a small solid capsule (floating bar) at the bottom left of the view, above the tool bar
+   on narrow screens, beside it on wide ones. The Floors sheet is solid. */
+#floorsw {
+  position: absolute; z-index: 1; left: calc(16px + var(--sa-l)); bottom: calc(84px + var(--sa-b));
+  display: flex; align-items: center; gap: 0; padding: 2px;
+  border-radius: var(--r-pill); background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .3);
+}
+#floorsw button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; border: 0; border-radius: var(--r-pill);
+  background: transparent; color: var(--text); cursor: pointer; font: 700 var(--t-small)/18px var(--font-text);
+  transition: background-color var(--d-ui) var(--ease), transform var(--d-press) var(--ease);
+}
+#floorsw button:hover:not(:disabled) { background: var(--surface-3); }
+#floorsw button:active:not(:disabled) { transform: scale(.97); }
+#floorsw button:disabled { opacity: .4; cursor: default; }
+#floorsw .fl-name { padding: 0 12px 0 10px; max-width: 180px; }
+#floorsw .fl-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#floorsw .fl-name .ic { color: var(--text-2); }
+#floorsw .fl-step { width: 40px; padding: 0; }
+#floorsw .fl-sep { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
+@media (min-width: 1024px) { #floorsw { bottom: calc(24px + var(--sa-b)); } }
+@media (max-width: 480px) { #floorsw { left: calc(8px + var(--sa-l)); bottom: calc(76px + var(--sa-b)); } }
+
+#floors { left: calc(16px + var(--sa-l)); bottom: calc(136px + var(--sa-b)); width: 320px; max-height: calc(100% - 168px - var(--sa-b)); }
+@media (min-width: 1024px) { #floors { bottom: calc(76px + var(--sa-b)); max-height: calc(100% - 104px - var(--sa-b)); } }
+@media (max-width: 640px) { #floors { left: calc(8px + var(--sa-l)); right: calc(8px + var(--sa-r)); bottom: calc(80px + var(--sa-b)); width: auto; max-height: 60%; } }
+.fl-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.fl-row {
+  width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  min-height: 44px; padding: 6px 12px; border: 0; border-radius: var(--r-control);
+  background: transparent; color: var(--text); cursor: pointer; text-align: left;
+  transition: background-color var(--d-ui) var(--ease);
+}
+.fl-row:hover { background: var(--surface-2); }
+.fl-row[aria-pressed="true"] { background: var(--surface-3); }
+.fl-row__name { font: 700 15px/20px var(--font-text); }
+.fl-row__desc { font: 400 var(--t-micro)/16px var(--font-mono); letter-spacing: var(--track-micro); color: var(--text-2); }
+.fl-add .ic { width: 18px; height: 18px; }
+.fl-edit { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.fl-sub { margin: 0 0 4px; font: 700 var(--t-small)/18px var(--font-text); color: var(--text-2); }
+.fl-edit input[type=number] { width: 100%; padding: 8px 10px; font-size: var(--t-body); }
+.fl-edit .f-row output { color: var(--text-2); text-align: left; }
+.fl-ask { margin-top: 12px; color: var(--text); }

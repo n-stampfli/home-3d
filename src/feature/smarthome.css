@@ -1,0 +1,8 @@
+/* Smart home rows in the light and room panels (feature/smarthome.js) */
+.f-row.sh-pick select, .f-row.sh-pick input[type=text] { grid-column: 2 / 4; width: 100%; min-width: 0; padding: 8px 10px; font-size: var(--t-body); }
+.f-row.sh-pick select { appearance: auto; cursor: pointer; }
+.f-row .sh-val { grid-column: 2 / 4; }
+.sh-acts .btn:disabled, .f-row input[data-sh]:disabled { opacity: .4; cursor: default; }
+.sh-acts { margin-top: 4px; }
+.sh-status { margin-top: 8px; font-variant-numeric: tabular-nums; }
+.sh-status.sh-err { color: var(--danger); }

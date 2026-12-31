@@ -1,0 +1,20 @@
+/* Control mode (?control=1, feature/control.js): the 3D view edge to edge, lamps are light switches, no editing UI. */
+.control-mode body { grid-template-rows: 1fr; }
+.control-mode .bar, .control-mode #tools, .control-mode #props, .control-mode #pal, .control-mode .dlg,
+.control-mode #floorsw, .control-mode #floors, .control-mode #walkPad, .control-mode #sunbtn, .control-mode #sunsheet { display: none !important; }
+.control-mode #c { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* Brightness box: a small solid panel next to the lamp */
+.ctl-pop {
+  position: fixed; z-index: 20; width: min(260px, calc(100vw - 16px)); padding: 10px 12px 12px;
+  border-radius: var(--r-control); background: var(--surface); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, .3);
+}
+.ctl-pop[hidden] { display: none; }
+.ctl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.ctl-head b { font: 600 var(--t-body)/20px var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ctl-sw { width: 100%; }
+.ctl-row { display: grid; grid-template-columns: auto 1fr 3.2em; align-items: center; gap: 8px; margin-top: 10px; font-size: var(--t-small); }
+.ctl-row input { width: 100%; min-width: 0; accent-color: var(--ice); }
+.ctl-row output { text-align: right; }
+.ctl-st { margin: 8px 0 0; color: var(--text-2); font-variant-numeric: tabular-nums; }

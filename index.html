@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#0a0b0d">
+<title>Home 3D</title>
+<link rel="icon" href="./favicon.ico">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home 3D">
+</head>
+<body>
+<header class="bar">
+  <h1 class="bar-title">Home <span class="tone2">3D</span></h1>
+  <div class="seg" role="group" aria-label="View">
+    <button id="vPlan" aria-pressed="false">Plan</button><button id="v3d" aria-pressed="true">3D</button><button id="vWalk" aria-pressed="false">Walk</button>
+  </div>
+  <span class="tag tag--warn" id="sync" hidden title="Offline: the server is not answering" aria-label="Offline"><i></i>Offline</span>
+  <div class="bar-actions">
+    <button class="btn btn--ghost" id="night" aria-pressed="false" aria-label="Night"></button>
+    <button class="btn btn--ghost" id="undo" aria-label="Undo"><i data-icon="undo"></i><span class="lbl">Undo</span></button>
+    <button class="btn btn--ghost" id="file" aria-label="File"><i data-icon="file"></i><span class="lbl">File</span></button>
+    <button class="btn btn--ghost" id="reload" aria-label="Reload"><i data-icon="reload"></i><span class="lbl">Reload</span></button>
+  </div>
+</header>
+
+<main>
+  <canvas id="c"></canvas>
+  <div id="hint" role="status"></div>
+  <section id="props" class="sheet" hidden aria-label="Properties"></section>
+  <section id="pal" class="sheet" hidden aria-label="Furniture"></section>
+  <nav id="tools" class="glass" aria-label="Tools">
+    <button class="tool" data-t="select" aria-pressed="true"><i data-icon="select"></i>Select</button>
+    <button class="tool" data-t="wall" aria-pressed="false"><i data-icon="wall"></i>Wall</button>
+    <button class="tool" data-t="door" aria-pressed="false"><i data-icon="door"></i>Door</button>
+    <button class="tool" data-t="window" aria-pressed="false"><i data-icon="window"></i>Window</button>
+    <button class="tool" data-t="light" aria-pressed="false"><i data-icon="light"></i>Light</button>
+    <button class="tool" data-t="furn" aria-pressed="false"><i data-icon="furn"></i>Furniture</button>
+    <button class="tool" data-t="measure" aria-pressed="false"><i data-icon="ruler"></i>Measure</button>
+  </nav>
+</main>
+
+<div class="scrim dlg" id="dFile" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dFileT">
+    <h3 id="dFileT">File</h3>
+    <section class="dsec">
+      <h2 class="panel-title">Floor plan</h2>
+      <p class="small">Import a photo or scan of your floor plan. Then drag along one wall whose real length you know, so the plan gets the right scale. Trace the walls on top with the Wall tool.</p>
+      <div class="acts">
+        <label class="btn btn--sm">Choose image<input type="file" id="fImg" accept="image/*" hidden></label>
+        <button class="btn btn--sm" id="bCal">Calibrate scale</button>
+        <button class="btn btn--sm btn--ghost" id="bRmBg">Remove image</button>
+      </div>
+      <label class="f-row"><span>Image opacity</span><input type="range" id="bgOp" min=".1" max="1" step=".05" value=".7"><output id="bgOpO" class="num">0.70</output></label>
+    </section>
+    <section class="dsec">
+      <h2 class="panel-title">Project</h2>
+      <p class="small" id="syncInfo" role="status"></p>
+      <p class="small">Copy this text for a backup of your own, or paste one and press Load text.</p>
+      <textarea id="json" class="input" spellcheck="false" aria-label="Project data"></textarea>
+      <div class="acts">
+        <button class="btn btn--sm" id="bCopy">Copy</button>
+        <button class="btn btn--sm" id="bLoad">Load text</button>
+        <label class="btn btn--sm">Open .json<input type="file" id="fJson" accept=".json,application/json,text/plain" hidden></label>
+        <button class="btn btn--sm" id="bSample">Sample flat</button>
+        <button class="btn btn--sm danger" id="bNew">Clear objects</button>
+      </div>
+      <p class="small" id="fMsg" role="status"></p>
+    </section>
+    <div class="dialog__row"><button class="btn btn--primary" data-close>Done</button></div>
+  </div>
+</div>
+
+<div class="scrim dlg" id="dCal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dCalT">
+    <h3 id="dCalT">Real length</h3>
+    <div class="field">
+      <label for="calIn">How long is the line you just drew, in metres?</label>
+      <input class="input num" type="number" id="calIn" min=".1" step=".01" value="4" inputmode="decimal">
+    </div>
+    <div class="dialog__row"><button class="btn btn--ghost" data-close>Cancel</button><button class="btn btn--primary" id="calOk">Apply scale</button></div>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

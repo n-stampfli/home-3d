@@ -1,0 +1,9 @@
+/* Storen block in the wall panel (src/feature/blinds.js) */
+.bl { margin-top: 4px; }
+.bl-move { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+.bl-move .btn { min-height: 40px; gap: 6px; padding: 6px 8px; }
+.bl-move .ic { width: 18px; height: 18px; }
+.bl-msg { margin-top: 4px; }
+.bl .acts { margin-top: 8px; }
+#blSec .acts .btn { gap: 6px; }
+#blSec .ic { width: 18px; height: 18px; }
